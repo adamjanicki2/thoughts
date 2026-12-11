@@ -10,6 +10,7 @@ mark {
   font-size: 18px;
   line-height: 1.8;
   overflow-wrap: break-word;
+  font-family: "Noto Serif", "Times New Roman", Times, serif;
 }
 
 .octo {

@@ -103,7 +103,7 @@ export default function Thought({ thought, previous, next }: Props) {
                   italics: true,
                   fontWeight: 5,
                 }}
-                {...{ children }}
+                children={children}
               />
             ),
             code: ({ children }) => (
