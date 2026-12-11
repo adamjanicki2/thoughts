@@ -17,6 +17,7 @@ import {
   chevronLeft,
   chevronRight,
   clipboard,
+  clock,
   link,
 } from "@adamjanicki/ui/icons";
 import { Vfx } from "@adamjanicki/ui/types/common";
@@ -40,8 +41,14 @@ const justifyMap = {
   end: "start",
 } as const;
 
+const formatter = new Intl.NumberFormat("en-US");
+
 export default function Thought({ thought, previous, next }: Props) {
   const { title, image, markdown, created, location } = thought;
+
+  const polishedText = markdown.replace("'", "’");
+  const wordCount = markdown.split(/\s+/g).length;
+  const readingEstimate = wordCount / 238;
 
   let position: Position = "middle";
   if (previous === undefined) {
@@ -74,6 +81,22 @@ export default function Thought({ thought, previous, next }: Props) {
         />
         <ui.span vfx={{ color: "muted", fontWeight: 5, width: "full" }}>
           Published {formatDate(created)} in {location}
+        </ui.span>
+        <ui.span
+          vfx={{
+            axis: "x",
+            align: "center",
+            color: "muted",
+            fontWeight: 5,
+            width: "full",
+            gap: "xs",
+          }}
+        >
+          <ui.span>
+            Estimated read time: {Math.round(readingEstimate)} min
+          </ui.span>
+          <Icon icon={clock} />
+          <ui.em>({formatter.format(wordCount)} words)</ui.em>
         </ui.span>
         <Markdown
           hideTags={{
@@ -247,7 +270,7 @@ export default function Thought({ thought, previous, next }: Props) {
             },
           ]}
         >
-          {markdown}
+          {polishedText}
         </Markdown>
         <Box
           vfx={{
